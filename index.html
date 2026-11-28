@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JT KIAS Listening Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+HOW TO EDIT THIS PAGE (read once, then you never touch the code below)
+=====================================================================
+Everything you will ever change lives in the block that starts with
+"const CONFIG" further down. Edit only the text between quote marks.
+
+1. ADD A SONG:    copy one whole { ... }, block inside "tracks", paste it
+                   after the last one, change the details.
+2. REMOVE A SONG: delete that whole { ... }, block. Numbers update by themselves.
+3. REORDER:       cut a block and paste it somewhere else in the list.
+4. AUDIOMACK:     paste the normal song link from the Audiomack app/site into
+                   "audiomack", e.g. "https://audiomack.com/jtkias/song/my-song".
+                   The player is built for you.
+5. HIDE A SECTION: in "show", change true to false (and back to show it).
+6. PHOTO:         upload a picture named photo.jpg next to index.html.
+                   Or change "photo" to another file name.
+7. Lines end with a comma. Keep the quote marks. If the page goes blank,
+   you probably deleted a comma or a quote mark.
+=====================================================================
+-->
+
+<style>
+:root{
+  --ink:#0d1b17; --ink2:#14271f; --line:#27403a;
+  --bone:#ece6d6; --mute:#9fb3a8; --gold:#dba842;
+  --serif:'Newsreader',Georgia,serif; --sans:'Bricolage Grotesque',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--bone);font:19px/1.65 var(--serif)}
+a{color:var(--gold)}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--sans);line-height:1.08;margin:0}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:800;margin-bottom:.6em}
+section{padding:64px 0;border-top:1px solid var(--line)}
+p{margin:0 0 1em;max-width:62ch}
+.small{color:var(--mute);font-size:.9rem}
+
+/* hero */
+header.hero{padding:56px 0 52px}
+.hero .name{font-size:clamp(4.2rem,22vw,9.5rem);font-weight:800;letter-spacing:-.04em;line-height:.85;color:var(--bone)}
+.hero .name span{display:block;color:var(--gold)}
+.hero .sub{font-family:var(--sans);font-size:1.05rem;color:var(--mute);margin:28px 0 0;max-width:34ch}
+.hero .room{font-family:var(--sans);font-weight:500;margin:0 0 30px;color:var(--mute);font-size:.95rem}
+.who{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap}
+.photo{width:200px;height:250px;border-radius:2px;background:var(--ink2);border:1px solid var(--line);object-fit:cover;flex:none}
+.mono{width:200px;height:250px;display:grid;place-items:center;font:800 3.4rem var(--sans);color:var(--gold);background:var(--ink2);border:1px solid var(--line);flex:none}
+.who .txt{flex:1 1 280px}
+
+/* tracks */
+.track{border:1px solid var(--line);background:var(--ink2);margin:0 0 20px}
+.thead{display:flex;gap:16px;padding:20px 20px 10px;align-items:baseline}
+.tnum{font:800 2rem var(--sans);color:var(--gold);min-width:1.6em}
+.thead h3{font-size:1.4rem;font-weight:800}
+.tags{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 10px 72px;font-family:var(--sans);font-size:.85rem}
+.tag{border:1px solid var(--line);padding:2px 10px;border-radius:99px;color:var(--mute)}
+.tag.status{border-color:var(--gold);color:var(--gold)}
+.tdesc{padding:0 20px 0 72px;color:var(--bone)}
+.player{padding:0 20px 18px}
+.player iframe{width:100%;height:252px;border:0;display:block}
+.noaudio{border:1px dashed var(--line);padding:18px;color:var(--mute);font-family:var(--sans);font-size:.95rem}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 20px;font-family:var(--sans);font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+.lyrics{white-space:pre-line;padding:0 20px 22px;color:var(--bone);font-style:italic}
+
+/* statement */
+blockquote{margin:0;border-left:3px solid var(--gold);padding-left:22px}
+blockquote h3{font-size:1.15rem;margin:1.6em 0 .3em}
+blockquote h3:first-child{margin-top:0}
+
+/* proposal */
+.opts{display:grid;gap:0;border-top:1px solid var(--line)}
+.opt{padding:20px 0;border-bottom:1px solid var(--line)}
+.opt h3{font-size:1.2rem;margin-bottom:.3em}
+.opt p{margin:0;color:var(--mute)}
+.seek{font-size:1.15rem;margin-bottom:28px}
+
+/* rights */
+.tablewrap{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.95rem}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--sans);font-weight:800;color:var(--gold);background:var(--ink2)}
+td.tbc{color:var(--mute);font-style:italic}
+
+/* contact */
+.contact dl{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:0}
+.contact dt{font-family:var(--sans);color:var(--mute)}
+.contact dd{margin:0}
+footer{padding:36px 0 60px;border-top:1px solid var(--line)}
+
+@media(max-width:520px){
+  body{font-size:18px}
+  .tags,.tdesc{padding-left:20px}
+  .photo,.mono{width:100%;height:300px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<script>
+/* ===================================================================
+   CONFIG: THE ONLY PART YOU NEED TO EDIT
+   =================================================================== */
+const CONFIG = {
+
+  // Turn sections on/off with true / false
+  show: {
+    bio: true,
+    statement: true,
+    tracks: true,
+    proposal: true,
+    rights: true,
+    contact: true
+  },
+
+  artist: "JT KIAS",
+  pageTitle: "Listening Room",
+  tagline: "Unreleased: Artist Demos. Prepared for A&R and industry partners.",
+  photo: "photo.jpg",          // upload a file with this name next to index.html
+
+  // BIOGRAPHY (aim for 100 to 150 words; each line in the list is one paragraph)
+  bio: [
+    "JT KIAS is a Zimbabwean independent recording artist exploring the intersection of faith, African identity, human experience and contemporary music. Through hip-hop, spoken word and alternative sounds, his work examines spirituality, doubt, hope, identity and the complexities of being human.",
+    "His approach combines lyrical storytelling with a willingness to explore unconventional musical territory. Based in Harare, he writes and records independently, and is now looking for the right partner to take unreleased material further."
+  ],
+
+  // ARTIST STATEMENT (add or remove blocks; each has a heading and a text)
+  statement: [
+    { heading: "Faith without artificiality",
+      text: "Music that can hold doubt, grief, questions, joy and spiritual searching without pretending every human experience is simple." },
+    { heading: "African identity without musical limits",
+      text: "African storytelling, identity and cultural influences, set inside contemporary sound rather than a single traditional box." },
+    { heading: "Music that goes beyond conventional categories",
+      text: "Christian themes that do not have to be confined to the sound of conventional Christian radio." }
+  ],
+
+  // TRACKS: 3 to 5 songs. Order matters. Put the song most likely to keep
+  // someone listening FIRST. Copy a whole { ... }, block to add a song.
+  //
+  //   audiomack : normal Audiomack song link (leave "" if none yet)
+  //   status    : "Near-finished demo"  or  "Raw recording"
+  //   purpose   : why this song is in the set
+  //   description: 1 or 2 lines telling the A&R what to listen for
+  //   lyrics    : paste lyrics between the backticks ` `. Line breaks are kept.
+  //   rights    : fill in as you confirm things. "" shows "To confirm"
+  tracks: [
+    {
+      title: "Song title one",
+      purpose: "The strongest overall song",
+      status: "Near-finished demo",
+      audiomack: "",
+      description: "Write one or two lines on what this song is about and what to listen for.",
+      lyrics: `Paste lyrics here.
+Line breaks stay as you type them.`,
+      rights: { songwriter: "JT KIAS", producer: "", beat: "", master: "" }
+    },
+    {
+      title: "Song title two",
+      purpose: "The strongest lyrical demonstration",
+      status: "Near-finished demo",
+      audiomack: "",
+      description: "",
+      lyrics: ``,
+      rights: { songwriter: "JT KIAS", producer: "", beat: "", master: "" }
+    },
+    {
+      title: "Song title three",
+      purpose: "The most commercially accessible",
+      status: "Raw recording",
+      audiomack: "",
+      description: "",
+      lyrics: ``,
+      rights: { songwriter: "JT KIAS", producer: "", beat: "", master: "" }
+    },
+    {
+      title: "Song title four",
+      purpose: "The most experimental",
+      status: "Raw recording",
+      audiomack: "",
+      description: "",
+      lyrics: ``,
+      rights: { songwriter: "JT KIAS", producer: "", beat: "", master: "" }
+    },
+    {
+      title: "Song title five",
+      purpose: "The most emotionally powerful",
+      status: "Near-finished demo",
+      audiomack: "",
+      description: "",
+      lyrics: ``,
+      rights: { songwriter: "JT KIAS", producer: "", beat: "", master: "" }
+    }
+  ],
+
+  // WHAT YOU ARE SEEKING
+  proposalIntro: "I am an independent artist with unreleased material. I am open to the arrangement that fits the material, not only a conventional recording contract.",
+  proposal: [
+    { title: "Recording and production investment",
+      text: "Funding and studio support to bring demos to release standard." },
+    { title: "Artist development",
+      text: "Guidance on sound, writing, live performance and release strategy over time." },
+    { title: "Recording and distribution partnership",
+      text: "A shared arrangement for recording, release and distribution, with clear terms on rights." },
+    { title: "Artist representation and management",
+      text: "A manager or representative to open doors, structure deals and plan the career." }
+  ],
+  proposalClosing: "",   // optional extra line, e.g. what you want to happen next
+
+  // RIGHTS: text shown under the table
+  rightsNote: "Ownership details are being confirmed track by track. Full documentation is available on request.",
+
+  // CONTACT: leave "" to hide a line
+  contact: {
+    email: "",
+    whatsapp: "",
+    instagram: "",
+    audiomackProfile: "",
+    location: "Harare, Zimbabwe"
+  },
+
+  footer: "Private listening link. Please do not share or forward without permission."
+};
+/* =================== END OF EDITABLE PART =================== */
+</script>
+
+<div id="app"></div>
+
+<script>
+(function(){
+  const C = CONFIG, $ = document.getElementById("app");
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const pad = n => String(n).padStart(2,"0");
+
+  function embed(url){
+    const m = String(url||"").match(/audiomack\.com\/([^\/?#]+)\/song\/([^\/?#]+)/i);
+    return m ? `https://audiomack.com/embed/song/${m[1]}/${m[2]}?background=1` : "";
+  }
+  function link(url){ return url && /^https?:/.test(url) ? `<a href="${esc(url)}" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/,""))}</a>` : esc(url); }
+
+  document.title = `${C.artist} ${C.pageTitle}`;
+  const initials = C.artist.split(/\s+/).map(w=>w[0]).join("").slice(0,3);
+  let h = "";
+
+  h += `<header class="hero"><div class="wrap">
+    <p class="room">${esc(C.artist)} ${esc(C.pageTitle)}</p>
+    <h1 class="name">${esc(C.artist.split(" ")[0])}<span>${esc(C.artist.split(" ").slice(1).join(" "))}</span></h1>
+    <p class="sub">${esc(C.tagline)}</p></div></header>`;
+
+  if(C.show.bio){
+    h += `<section id="bio"><div class="wrap"><div class="who">
+      <img class="photo" src="${esc(C.photo)}" alt="Portrait of ${esc(C.artist)}" onerror="this.outerHTML='<div class=&quot;mono&quot;>${esc(initials)}</div>'">
+      <div class="txt"><h2>Biography</h2>${C.bio.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+    </div></div></section>`;
+  }
+
+  if(C.show.tracks){
+    h += `<section id="music"><div class="wrap"><h2>The demos</h2>
+      <p class="small">Listed in the order I suggest listening. “Near-finished demo” means mixed close to release standard. “Raw recording” means an early capture of the song.</p>`;
+    C.tracks.forEach((t,i)=>{
+      const src = embed(t.audiomack);
+      h += `<article class="track">
+        <div class="thead"><span class="tnum">${pad(i+1)}</span><h3>${esc(t.title)}</h3></div>
+        <div class="tags">${t.status?`<span class="tag status">${esc(t.status)}</span>`:""}${t.purpose?`<span class="tag">${esc(t.purpose)}</span>`:""}</div>
+        ${t.description?`<p class="tdesc">${esc(t.description)}</p>`:""}
+        <div class="player">${src
+          ? `<iframe src="${esc(src)}" title="${esc(t.title)} player" loading="lazy" allow="autoplay"></iframe>`
+          : `<div class="noaudio">Audio link coming soon.</div>`}</div>
+        ${t.lyrics&&t.lyrics.trim()?`<details><summary>Lyrics</summary><div class="lyrics">${esc(t.lyrics.trim())}</div></details>`:""}
+      </article>`;
+    });
+    h += `</div></section>`;
+  }
+
+  if(C.show.statement){
+    h += `<section id="statement"><div class="wrap"><h2>Artist statement</h2><blockquote>
+      ${C.statement.map(s=>`<h3>${esc(s.heading)}</h3><p>${esc(s.text)}</p>`).join("")}
+    </blockquote></div></section>`;
+  }
+
+  if(C.show.proposal){
+    h += `<section id="proposal"><div class="wrap"><h2>What I am looking for</h2>
+      <p class="seek">${esc(C.proposalIntro)}</p>
+      <div class="opts">${C.proposal.map(o=>`<div class="opt"><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p></div>`).join("")}</div>
+      ${C.proposalClosing?`<p style="margin-top:24px">${esc(C.proposalClosing)}</p>`:""}
+    </div></section>`;
+  }
+
+  if(C.show.rights){
+    const cell = v => v&&v.trim() ? `<td>${esc(v)}</td>` : `<td class="tbc">To confirm</td>`;
+    h += `<section id="rights"><div class="wrap"><h2>Rights and ownership</h2>
+      <div class="tablewrap"><table><thead><tr><th>Track</th><th>Songwriter</th><th>Producer</th><th>Beat ownership</th><th>Master ownership</th></tr></thead><tbody>
+      ${C.tracks.map((t,i)=>{const r=t.rights||{};return `<tr><td>${pad(i+1)}. ${esc(t.title)}</td>${cell(r.songwriter)}${cell(r.producer)}${cell(r.beat)}${cell(r.master)}</tr>`}).join("")}
+      </tbody></table></div>
+      ${C.rightsNote?`<p class="small" style="margin-top:14px">${esc(C.rightsNote)}</p>`:""}
+    </div></section>`;
+  }
+
+  if(C.show.contact){
+    const c = C.contact, rows = [
+      ["Email", c.email && `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`],
+      ["WhatsApp", c.whatsapp && `<a href="https://wa.me/${esc(c.whatsapp.replace(/\D/g,""))}" rel="noopener">${esc(c.whatsapp)}</a>`],
+      ["Instagram", c.instagram && link(c.instagram)],
+      ["Audiomack", c.audiomackProfile && link(c.audiomackProfile)],
+      ["Based in", c.location && esc(c.location)]
+    ].filter(r=>r[1]);
+    h += `<section id="contact" class="contact"><div class="wrap"><h2>Contact</h2>
+      ${rows.length?`<dl>${rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("")}</dl>`:`<p class="small">Add your contact details in CONFIG.</p>`}
+    </div></section>`;
+  }
+
+  h += `<footer><div class="wrap"><p class="small">${esc(C.footer)}</p></div></footer>`;
+  $.innerHTML = h;
+})();
+</script>
+</body>
+</html>
