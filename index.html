@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>JT KIAS Listening Room</title>
+<meta name="description" content="Five unreleased songs from JT KIAS. Conscious hip-hop, urban gospel, spoken word and Afro-fusion. Press play, then talk to me.">
+<meta property="og:title" content="Step into the world of JT KIAS">
+<meta property="og:description" content="Five unreleased songs. Press play.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+<!--
+=====================================================================
+HOW TO EDIT (you only ever touch the block that starts "const CONFIG")
+=====================================================================
+ADD A SONG:    copy one whole { ... }, block inside "tracks", paste it
+               after the last one, change title and link.
+REMOVE A SONG: delete that whole { ... }, block.
+REORDER:       cut a block and paste it in a new position.
+AUDIOMACK:     paste the normal song link into "link", e.g.
+               "https://audiomack.com/hippyvibes/song/god-knows"
+               The player is built for you.
+HIDE A SECTION: under "show", change true to false.
+IMAGES:        all in the img folder. Replace a file, keep its name.
+CONTACT:       change numbers/email in "contact". Keep numbers with
+               country code, digits only in "wa", e.g. "263787726262".
+If the page goes blank, a comma or quote mark was deleted. Put it back.
+=====================================================================
+-->
+
+<style>
+:root{--bg:#0a0908;--bg2:#14110c;--line:#2e2619;--bone:#efe8d8;--mute:#a79c86;--gold:#dbb054;--gold2:#f0cc7a;--wa:#25d366;
+--serif:'Newsreader',Georgia,serif;--sans:'Bricolage Grotesque',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--bone);font:19px/1.65 var(--serif);padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.wrap{max-width:780px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--sans);line-height:1.05;margin:0}
+h2{font-size:clamp(1.9rem,6vw,2.7rem);font-weight:800;margin-bottom:.5em;letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:60ch}
+section{padding:68px 0;border-top:1px solid var(--line)}
+.mute{color:var(--mute)}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;max-width:1100px;margin:0 auto}
+.bar .logo{height:46px;width:46px;background:var(--bone);border-radius:3px;padding:3px}
+.bar span{font-family:var(--sans);color:var(--mute)}
+
+/* hero */
+.banner{width:100%;height:clamp(220px,38vw,420px);object-fit:cover;object-position:42% 30%}
+.hero{padding:44px 0 56px}
+.hero h1{font-size:clamp(2.6rem,10vw,5.2rem);font-weight:800;letter-spacing:-.035em;margin-bottom:.35em}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{font-size:1.2rem;color:var(--bone)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:3px;font:800 1.05rem var(--sans);text-decoration:none;border:2px solid var(--gold);color:var(--gold);background:transparent;cursor:pointer;min-height:52px}
+.btn:hover{background:var(--gold);color:#120d04}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#04210f}
+.btn.wa:hover{background:#3ee27c;border-color:#3ee27c;color:#04210f}
+.btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.btn small{font:500 .85rem var(--sans);opacity:.8;display:block;line-height:1.1}
+
+/* tracks */
+.track{border:1px solid var(--line);background:var(--bg2);margin:0 0 22px}
+.thead{display:flex;gap:16px;align-items:baseline;padding:18px 20px 12px}
+.tnum{font:800 2rem var(--sans);color:var(--gold);min-width:1.5em}
+.thead h3{font-size:1.5rem;font-weight:800}
+.note{padding:0 20px 10px 72px;margin:0;color:var(--mute)}
+.player{padding:0 14px 14px}
+.player iframe{width:100%;height:252px;border:0;display:block}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;padding:14px 20px;font-family:var(--sans);font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+.lyrics{white-space:pre-line;padding:0 20px 22px;font-style:italic}
+
+/* about */
+.about{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:start}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border:1px solid var(--line)}
+
+/* sound */
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 40px;padding:0;list-style:none}
+.tags li{border:1px solid var(--gold);color:var(--gold2);padding:6px 14px;border-radius:99px;font:500 .95rem var(--sans)}
+blockquote{margin:0;border-left:3px solid var(--gold);padding-left:22px}
+blockquote h3{font-size:1.2rem;margin:1.5em 0 .3em}
+blockquote h3:first-child{margin-top:0}
+
+/* interests */
+.want{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.want li{padding:15px 0;border-bottom:1px solid var(--line);font:500 1.1rem var(--sans);display:flex;gap:14px}
+.want li::before{content:"";width:9px;height:9px;background:var(--gold);transform:rotate(45deg);margin-top:.5em;flex:none}
+
+/* CTA */
+.cta{position:relative;text-align:center;padding:90px 0;background:#000 url(img/studio.jpg) center 15%/cover;border-top:1px solid var(--line)}
+.cta::before{content:"";position:absolute;inset:0;background:rgba(5,4,3,.82)}
+.cta .wrap{position:relative}
+.cta h2{font-size:clamp(2.2rem,8vw,3.8rem)}
+.cta p{margin-left:auto;margin-right:auto;font-size:1.15rem}
+.cta .btns{justify-content:center}
+.nums{margin-top:22px;font-family:var(--sans);color:var(--mute)}
+.nums a{color:var(--bone);text-decoration:none;white-space:nowrap}
+
+/* thanks */
+footer{padding:64px 0 40px;text-align:center}
+footer p{margin-left:auto;margin-right:auto}
+footer img.sig{width:190px;margin:10px auto 0}
+
+/* sticky bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(10,9,8,.96);border-top:1px solid var(--line);z-index:20}
+.sticky .btn{flex:1;justify-content:center;padding:12px 10px;min-height:48px}
+
+@media(min-width:900px){body{padding-bottom:0}.sticky{display:none}}
+@media(max-width:700px){
+  body{font-size:18px}
+  .about{grid-template-columns:1fr}
+  .about img{max-width:320px}
+  .note{padding-left:20px}
+  .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<script>
+/* ===================================================================
+   CONFIG: THE ONLY PART YOU NEED TO EDIT
+   =================================================================== */
+const CONFIG = {
+  show: { tracks:true, about:true, sound:true, want:true, cta:true },
+
+  artist: "JT KIAS",
+  headline: "Step into the world of JT KIAS.",
+  subline: "Five unreleased songs. Press play, then tell me what you hear.",
+
+  contact: {
+    wa1: "263787726262",  show1: "+263 787 726 262",
+    wa2: "263785936945",  show2: "+263 785 936 945",
+    email: "jerry.ndamba@outlook.com",
+    waText: "Hi J.T., I listened to your Listening Room and I'd like to talk about working together.",
+    mailSubject: "JT KIAS Listening Room: let's talk",
+    mailBody: "Hi J.T.,\n\nI listened to your songs and I'd like to talk about working together.\n\nName:\nCompany:\nBest time to talk:\n"
+  },
+
+  musicTitle: "Press play.",
+  musicIntro: "Start with song one. Each takes a few minutes.",
+
+  // SONGS: keep this order. Optional: note (one line), lyrics (between backticks)
+  tracks: [
+    { title: "God Knows",      link: "https://audiomack.com/hippyvibes/song/god-knows",      note: "", lyrics: `` },
+    { title: "The Heart",      link: "https://audiomack.com/hippyvibes/song/the-heart",      note: "", lyrics: `` },
+    { title: "Happy Sabbath",  link: "https://audiomack.com/hippyvibes/song/happy-sabbath",  note: "", lyrics: `` },
+    { title: "One Hope",       link: "https://audiomack.com/hippyvibes/song/one-hope",       note: "", lyrics: `` },
+    { title: "Seek Miracles",  link: "https://audiomack.com/hippyvibes/song/seek-miracles",  note: "", lyrics: `` }
+  ],
+
+  aboutTitle: "Who I am",
+  bio: [
+    "I'm J.T. Kias, an independent recording artist from Harare, Zimbabwe. My music sits where faith, African identity and everyday human experience meet: conscious hip-hop, spoken word and alternative sound.",
+    "I write about spirituality, doubt, hope and identity, and I don't pretend any of it is simple. Lyrical storytelling is my foundation. I'm willing to step outside the usual lines to find the right sound for a song.",
+    "These five songs are unreleased. I'm looking for a partner who hears what I hear and wants to build it with me."
+  ],
+
+  soundTitle: "My sound",
+  sound: [
+    "Conscious hip-hop with Christian themes",
+    "Christian hip-hop and urban gospel",
+    "Alternative and experimental music",
+    "Spoken word and lyrical storytelling",
+    "Contemporary African and Afro-fusion influences",
+    "Inspirational, spiritually reflective compositions",
+    "Songwriting and cross-genre collaboration"
+  ],
+  statementTitle: "Why I make this music",
+  statement: [
+    { h: "Faith without pretending.", t: "My music holds doubt, grief, questions and joy. Faith is not a performance, and neither is the music." },
+    { h: "African identity, no ceiling.", t: "African storytelling and cultural influences, set inside contemporary and Afro-fusion sound." },
+    { h: "No box.", t: "Christian themes that don't have to fit the sound of Christian radio." }
+  ],
+
+  wantTitle: "What I'm looking for",
+  want: [
+    "Recording contracts and label partnerships",
+    "Artist development and creative direction",
+    "Recording and production investment",
+    "Music publishing and songwriting representation",
+    "Distribution and international release partnerships",
+    "Producer collaborations and joint creative projects",
+    "Music licensing and synchronisation opportunities",
+    "Strategic artist management and career development"
+  ],
+
+  ctaTitle: "If these songs fit your roster, let's talk this week.",
+  ctaText: "Tap a button. WhatsApp or your email opens with my details and a message ready to send. Say yes to a conversation and I'll reply to you personally.",
+
+  thanks: "Thank you for the time you gave my music. Whatever you decide, I'm grateful you listened. I hope we get to make something that lasts.",
+  signoff: "J.T. Kias"
+};
+/* =================== END OF EDITABLE PART =================== */
+</script>
+
+<div id="app"></div>
+
+<script>
+(function(){
+  const C = CONFIG, k = C.contact;
+  const esc = s => String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const pad = n => String(n).padStart(2,"0");
+  const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+  const MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.2L4.6 7H4v.6l8 5.4 8-5.4V7h-.6L12 12.2z"/></svg>';
+  const waLink = n => `https://wa.me/${n}?text=${encodeURIComponent(C.contact.waText)}`;
+  const mailLink = `mailto:${k.email}?subject=${encodeURIComponent(k.mailSubject)}&body=${encodeURIComponent(k.mailBody)}`;
+  const embed = u => String(u||"").replace(/audiomack\.com\/(?!embed)/i,"audiomack.com/embed/");
+  const btnWA = (n,label,cls="") => `<a class="btn wa ${cls}" href="${waLink(n)}" target="_blank" rel="noopener">${WA}<span>${label}</span></a>`;
+  const btnMail = `<a class="btn" href="${esc(mailLink)}">${MAIL}<span>Email me</span></a>`;
+
+  document.title = `${C.artist} Listening Room`;
+  let h = `<div class="bar"><img class="logo" src="img/logo.png" alt="JTK logo"><span>Listening Room</span></div>
+  <img class="banner" src="img/hero.jpg" alt="JT KIAS: faith, purpose, legacy">
+  <header class="hero"><div class="wrap"><h1>${esc(C.headline)}</h1><p>${esc(C.subline)}</p>
+  <div class="btns">${btnWA(k.wa1,"Message me on WhatsApp")}${btnMail}</div></div></header>`;
+
+  if(C.show.tracks){
+    h += `<section id="music"><div class="wrap"><h2>${esc(C.musicTitle)}</h2><p class="mute">${esc(C.musicIntro)}</p>`;
+    C.tracks.forEach((t,i)=>{
+      h += `<article class="track"><div class="thead"><span class="tnum">${pad(i+1)}</span><h3>${esc(t.title)}</h3></div>
+      ${t.note?`<p class="note">${esc(t.note)}</p>`:""}
+      <div class="player"><iframe src="${esc(embed(t.link))}" title="${esc(t.title)}" scrolling="no" loading="lazy"></iframe></div>
+      ${t.lyrics&&t.lyrics.trim()?`<details><summary>Lyrics</summary><div class="lyrics">${esc(t.lyrics.trim())}</div></details>`:""}</article>`;
+    });
+    h += `<div class="btns">${btnWA(k.wa1,"Like what you hear? Message me")}</div></div></section>`;
+  }
+
+  if(C.show.about){
+    h += `<section id="about"><div class="wrap"><div class="about"><img src="img/portrait.jpg" alt="Portrait of JT KIAS">
+    <div><h2>${esc(C.aboutTitle)}</h2>${C.bio.map(p=>`<p>${esc(p)}</p>`).join("")}</div></div></div></section>`;
+  }
+
+  if(C.show.sound){
+    h += `<section id="sound"><div class="wrap"><h2>${esc(C.soundTitle)}</h2>
+    <ul class="tags">${C.sound.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    <h2>${esc(C.statementTitle)}</h2><blockquote>${C.statement.map(s=>`<h3>${esc(s.h)}</h3><p>${esc(s.t)}</p>`).join("")}</blockquote></div></section>`;
+  }
+
+  if(C.show.want){
+    h += `<section id="want"><div class="wrap"><h2>${esc(C.wantTitle)}</h2><ul class="want">${C.want.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div></section>`;
+  }
+
+  if(C.show.cta){
+    h += `<section class="cta" id="contact"><div class="wrap"><h2>${esc(C.ctaTitle)}</h2><p>${esc(C.ctaText)}</p>
+    <div class="btns">${btnWA(k.wa1,`<span>WhatsApp<small>${esc(k.show1)}</small></span>`)}${btnWA(k.wa2,`<span>WhatsApp<small>${esc(k.show2)}</small></span>`)}${btnMail}
+    <button class="btn" id="vcf" type="button">Save my contact</button></div>
+    <p class="nums">Prefer a call? <a href="tel:+${k.wa1}">${esc(k.show1)}</a> or <a href="tel:+${k.wa2}">${esc(k.show2)}</a><br><a href="mailto:${esc(k.email)}">${esc(k.email)}</a></p></div></section>`;
+  }
+
+  h += `<footer><div class="wrap"><p>${esc(C.thanks)}</p><img class="sig" src="img/signature.png" alt="${esc(C.signoff)}"></div></footer>
+  <div class="sticky">${btnWA(k.wa1,"WhatsApp me")}${btnMail}</div>`;
+
+  document.getElementById("app").innerHTML = h;
+
+  const v = document.getElementById("vcf");
+  if(v) v.onclick = () => {
+    const card = ["BEGIN:VCARD","VERSION:3.0","FN:J.T. Kias (JT KIAS)","N:Kias;J.T.;;;","ORG:JT KIAS","TEL;TYPE=CELL:+"+k.wa1,"TEL;TYPE=CELL:+"+k.wa2,"EMAIL:"+k.email,"END:VCARD"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([card],{type:"text/vcard"}));
+    a.download = "JT-KIAS.vcf"; document.body.appendChild(a); a.click(); a.remove();
+  };
+})();
+</script>
+</body>
+</html>
